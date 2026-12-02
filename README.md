@@ -19,9 +19,9 @@ Run `bash compare.sh` for the numbered menu and extra commands.
 - `config.sh`: traffic priorities, scoring weights, and timing settings.
 - `ems_scheduler.sh`: adaptive EMS scheduling logic.
 - `compare.sh`: shared simulation, display, reports, and both interactive modes. It loads the two files above.
-- `play.sh`: standalone copy of all three scripts that starts in play mode.
+- `play.sh`: short launcher that loads `compare.sh` and starts play mode.
 
-When changing the modular scripts, update `play.sh` as well so both versions stay in sync.
+Play mode uses the same simulation code as command mode, so changes to `compare.sh` apply to both.
 
 ## Input
 
@@ -50,7 +50,7 @@ EMS = priority_F*F + priority_A*A + priority_C*C
     + 3*queue_length + 1*oldest_wait + 2*red_wait
 ```
 
-Weights and timing limits are in `config.sh` (and included in `play.sh`). EMS selects the highest-score nonempty road, subject to a minimum green time and a maximum red wait to prevent starvation. Round robin rotates North → East → South → West, giving each road three green ticks by default. Every road change has one all-red tick. Set `FIXED_GREEN_TICKS=4 bash compare.sh` to change the fixed duration, or `TICK_DELAY=1 bash compare.sh` to slow automatic updates.
+Weights and timing limits are in `config.sh`. EMS selects the highest-score nonempty road, subject to a minimum green time and a maximum red wait to prevent starvation. Round robin rotates North → East → South → West, giving each road three green ticks by default. Every road change has one all-red tick. Set `FIXED_GREEN_TICKS=4 bash compare.sh` to change the fixed duration, or `TICK_DELAY=1 bash compare.sh` to slow automatic updates.
 
 The report shows average satisfaction per vehicle type for EMS and round robin. Each passed vehicle scores `100 × SATISFACTION_WAIT_SCALE / (SATISFACTION_WAIT_SCALE + wait)`; waiting vehicles score zero. The report averages those scores across all vehicles of that type, so long queues reduce satisfaction even when a few cars pass. A passed vehicle keeps its score. With the default scale of 10 ticks, a 10-tick wait scores 50%. Throughput is vehicles passed per elapsed tick.
 
